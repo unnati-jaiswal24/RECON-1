@@ -1,26 +1,62 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-brand-cyan: #7fb4cc;
+  --color-brand-primary: #f2f2f2;
+  --color-brand-dark: #000000;
+  --color-brand-subtle: rgba(255, 255, 255, 0.15);
+  --color-brand-muted: #8b9bb4;
+  --color-brand-alert: #d05c4b;
+
+  --font-outfit: var(--font-outfit), sans-serif;
+  --font-mono: var(--font-mono), monospace;
+  --font-orbitron: var(--font-orbitron), sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    @apply bg-brand-dark text-brand-primary overflow-hidden m-0 p-0 antialiased;
+    font-family: var(--font-outfit), sans-serif;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.aerospace-panel {
+  @apply bg-black/40 backdrop-blur-md border border-brand-subtle shadow-2xl;
+}
+
+/* ── Typography Upgrade ── */
+
+.cinematic-title {
+  font-family: var(--font-orbitron), sans-serif;
+  @apply uppercase font-black tracking-[0.4em] text-brand-primary leading-none;
+}
+
+.cinematic-subtitle {
+  font-family: var(--font-orbitron), sans-serif;
+  @apply uppercase font-bold tracking-[0.2em] text-brand-muted/80 text-[10px];
+}
+
+.data-text {
+  font-family: var(--font-mono), monospace;
+  @apply font-bold text-brand-primary uppercase tracking-[0.15em] text-[12px];
+}
+
+.label-text {
+  font-family: var(--font-outfit), sans-serif;
+  @apply font-black text-brand-muted/70 uppercase tracking-[0.25em] text-[10px];
+}
+
+/* ── Smooth Transitions ── */
+.page-transition-overlay {
+  @apply pointer-events-none absolute inset-0 z-[60] bg-black transition-opacity duration-1000;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
